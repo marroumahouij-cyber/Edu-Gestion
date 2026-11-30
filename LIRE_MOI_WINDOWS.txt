@@ -1,0 +1,13 @@
+EDUGESTION - DEMARRAGE DIRECT SUR WINDOWS
+
+1. Extraire toute l'archive dans un dossier distinct et conserver l'ancien projet.
+2. Ouvrir Docker Desktop (moteur Linux). Internet est necessaire au premier demarrage pour telecharger les images et dependances.
+3. Double-cliquer sur DEMARRER.cmd. Le script se place dans son propre dossier, cree une configuration locale privee et lance les trois composants.
+4. Si les verifications de sante reussissent, le navigateur s'ouvre sur http://localhost:3002. Le terminal affiche le mot de passe initial du Super Admin. Il est aussi conserve dans .env.local. Ne partagez pas ce fichier.
+5. Connectez-vous avec superadmin@edugestion.local et ce mot de passe. Creez vos ecoles et leurs comptes depuis l'interface. Cette nouvelle base est vide de donnees de demonstration (DEV_SEED=false).
+6. ARRETER.cmd arrete l'application sans effacer les donnees locales. Relancer DEMARRER.cmd les retrouve. Conserver le fichier .env.local avec son volume Docker.
+7. TESTER.cmd execute les tests unitaires, la compilation et les tests API/PostgreSQL sur une base temporaire separee. Ne pas deployer la migration en production avant validation et sauvegarde.
+
+Le port 3002 et le projet Docker edugestion-local-corrige sont distincts du deploiement original. Aucun acces a Neon, Render, Vercel ou a l'ancienne base Docker. Ce profil local ne recupere pas automatiquement les anciennes donnees. Ne pas supprimer les anciens fichiers, secrets ou volumes. Si vous possedez deja un projet Docker de meme nom, utilisez son .env.local original ou demandez assistance; ne recreez pas ses secrets.
+
+Les sources applicatives de la version corrigee precedente sont conservees sans modification. Les fichiers de lancement et de validation ont ete ajoutes; leur execution Windows/Docker n'a pas pu etre testee dans l'environnement de preparation. En cas d'erreur, le script affiche les journaux et ne pretend pas que l'application a demarre.

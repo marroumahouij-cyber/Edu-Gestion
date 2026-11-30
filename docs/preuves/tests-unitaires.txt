@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: année scolaire valide, consécutive et non fixe
+ok 1 - année scolaire valide, consécutive et non fixe
+  ---
+  duration_ms: 1.502308
+  type: 'test'
+  ...
+# Subtest: niveaux primaires français et numériques
+ok 2 - niveaux primaires français et numériques
+  ---
+  duration_ms: 0.342796
+  type: 'test'
+  ...
+# Subtest: date de naissance réelle, bissextile et non future
+ok 3 - date de naissance réelle, bissextile et non future
+  ---
+  duration_ms: 0.656228
+  type: 'test'
+  ...
+# Subtest: enfant né en 2026 refusé en première année, seuil exact accepté
+ok 4 - enfant né en 2026 refusé en première année, seuil exact accepté
+  ---
+  duration_ms: 0.232443
+  type: 'test'
+  ...
+# Subtest: année choisie détermine âge requis
+ok 5 - année choisie détermine âge requis
+  ---
+  duration_ms: 0.133407
+  type: 'test'
+  ...
+# Subtest: redoublant né en 2018 avec historique CE1 accepté
+ok 6 - redoublant né en 2018 avec historique CE1 accepté
+  ---
+  duration_ms: 0.239143
+  type: 'test'
+  ...
+# Subtest: inscription sans classe, mauvaise année ou classe complète refusées
+ok 7 - inscription sans classe, mauvaise année ou classe complète refusées
+  ---
+  duration_ms: 0.25789
+  type: 'test'
+  ...
+# Subtest: préinscription sans classe autorisée et distinction inscription définitive
+ok 8 - préinscription sans classe autorisée et distinction inscription définitive
+  ---
+  duration_ms: 0.11555
+  type: 'test'
+  ...
+# Subtest: conflit enseignant, salle et classe (y compris modification)
+ok 9 - conflit enseignant, salle et classe (y compris modification)
+  ---
+  duration_ms: 0.422103
+  type: 'test'
+  ...
+# Subtest: créneaux contigus et années distinctes acceptés, salle indisponible refusée
+ok 10 - créneaux contigus et années distinctes acceptés, salle indisponible refusée
+  ---
+  duration_ms: 0.368174
+  type: 'test'
+  ...
+# Subtest: paiement complet répété, montant excédentaire et fraction invalide refusés
+ok 11 - paiement complet répété, montant excédentaire et fraction invalide refusés
+  ---
+  duration_ms: 0.218021
+  type: 'test'
+  ...
+# Subtest: paiement partiel et exact autorisés, semestre requis
+ok 12 - paiement partiel et exact autorisés, semestre requis
+  ---
+  duration_ms: 0.10209
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.818533

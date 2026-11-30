@@ -1,0 +1,24 @@
+name: edugestion-validation-corrige
+services:
+  db-test:
+    image: postgres:16-alpine
+    command: ["postgres", "-p", "5434"]
+    environment:
+      POSTGRES_DB: edugestion_test
+      POSTGRES_USER: edugestion_test
+      POSTGRES_PASSWORD: test_only_password
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5434 -U edugestion_test -d edugestion_test"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.validation
+    network_mode: "service:db-test"
+    depends_on:
+      db-test:
+        condition: service_healthy
